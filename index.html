@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinais Aviator VIP</title>
+<style>
+:root{
+  --bg:#000000;
+  --card:#111214;
+  --text:#f1f1f1;
+  --pink:#ff4fa3;
+  --purple:#9d4dff;
+  --btn:#a8ff00;
+}
+body{
+  margin:0;
+  font-family:Inter, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;
+  padding:0 20px 20px;
+}
+h1{
+  margin:100px 0 20px;
+  font-weight:700;
+  font-size:1.8rem;
+  color:var(--text);
+}
+.top-banner{
+  position:sticky;
+  top:0;
+  width:100%;
+  background:var(--btn);
+  color:#000;
+  font-weight:700;
+  text-align:center;
+  padding:14px;
+  font-size:1.05rem;
+  z-index:1000;
+}
+.top-banner a{
+  color:#000;
+  text-decoration:none;
+  font-weight:800;
+}
+.top-banner a:hover{
+  text-decoration:underline;
+}
+#createAccountBtn{
+  background:var(--btn);
+  color:#000;
+  border:none;
+  padding:12px 20px;
+  border-radius:6px;
+  font-weight:700;
+  cursor:pointer;
+  margin-bottom:20px;
+}
+.signals-container{
+  width:100%;
+  max-width:500px;
+  margin-bottom:30px;
+}
+.signals{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(60px,1fr));
+  gap:12px;
+}
+.signal{
+  background:var(--card);
+  padding:15px;
+  text-align:center;
+  border-radius:8px;
+  font-weight:600;
+  font-size:1.2rem;
+}
+.pink{color:var(--pink);}
+.purple{color:var(--purple);}
+.vip-form{
+  background:#111214;
+  padding:20px;
+  border-radius:8px;
+  max-width:500px;
+  width:100%;
+  text-align:center;
+}
+.vip-form h2{
+  color:#f1f1f1;
+  margin-bottom:15px;
+}
+.vip-form p{
+  color:#f1f1f1;
+  margin-bottom:10px;
+}
+.vip-form .price{
+  color:#a8ff00;
+  font-weight:700;
+  font-size:1.3rem;
+  margin-bottom:20px;
+}
+.vip-form input{
+  width:100%;
+  padding:10px;
+  margin-bottom:12px;
+  border-radius:6px;
+  border:none;
+}
+.vip-form button{
+  width:100%;
+  background:#a8ff00;
+  color:#000;
+  font-weight:700;
+  padding:12px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+.vip-form small{
+  color:#f1f1f1;
+  margin-top:15px;
+  font-size:0.85rem;
+  display:block;
+}
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+⚠️ Crie uma nova conta. Se já tiver uma, crie novamente para garantir a sincronização e melhor desempenho dos sinais.  
+<a href="https://sshortly.net/ced3ca8" target="_blank">CRIAR AGORA</a>
+</div>
+
+<h1>Sinais Aviator</h1>
+<button id="createAccountBtn" onclick="window.open('https://sshortly.net/ced3ca8','_blank')">Criar Conta</button>
+
+<div class="signals-container">
+  <div class="signals" id="signals"></div>
+</div>
+
+<div class="vip-form">
+  <h2>Sinais VIP Aviator</h2>
+  <p>Entre no grupo VIP e receba <strong>20 sinais exclusivos por hora</strong> para aumentar seu desempenho!</p>
+  <p class="price">Por apenas 399MT</p>
+  <form action="https://formsubmit.co/berryliga300@gmail.com" method="POST" target="_blank"
+        onsubmit="setTimeout(()=>{window.location.href='https://berna1199.github.io/sinais/';},500)">
+    <input type="text" name="whatsapp" placeholder="Seu WhatsApp" required>
+    <input type="number" name="idade" placeholder="Sua Idade" required min="10" max="100">
+    <button type="submit">Quero Acessar</button>
+  </form>
+  <small>Seus dados serão usados apenas para envio dos sinais VIP.</small>
+</div>
+
+<script>
+// Hora simples e segura
+function horaAtualMaputo(){
+  return new Date().getHours().toString().padStart(2,'0');
+}
+
+// Gera 20 minutos aleatórios com diferença mínima de 3
+function gerarMinutos20(){
+  let minutos=[];
+  let minDisponiveis=Array.from({length:59},(_,i)=>i);
+  while(minutos.length<20){
+    let candidatos=minDisponiveis.filter(m=>minutos.every(x=>Math.abs(x-m)>=3));
+    if(candidatos.length===0) break;
+    let escolhido=candidatos[Math.floor(Math.random()*candidatos.length)];
+    minutos.push(escolhido);
+  }
+  minutos.sort((a,b)=>a-b);
+  return minutos;
+}
+
+// Gera sinais com proteção total
+function gerarSinais(){
+  const hora=horaAtualMaputo();
+  let sinais=[];
+  try{
+    sinais=JSON.parse(localStorage.getItem('sinaisHora_'+hora))||[];
+  }catch(e){ sinais=[]; }
+  
+  if(!sinais.length){
+    const minutos=gerarMinutos20();
+    sinais=minutos.map(m=>{
+      return {hora:`${hora}:${m.toString().padStart(2,'0')}`, cor:Math.random()<0.7?'purple':'pink'};
+    });
+    try{ localStorage.setItem('sinaisHora_'+hora,JSON.stringify(sinais)); }catch(e){}
+  }
+  return sinais;
+}
+
+// Exibe sinais na tela
+let sinais=gerarSinais();
+function mostrarSinais(){
+  const container=document.getElementById("signals");
+  container.innerHTML="";
+  sinais.forEach(sig=>{
+    const div=document.createElement("div");
+    div.className=`signal ${sig.cor}`;
+    div.textContent=sig.hora;
+    container.appendChild(div);
+  });
+}
+mostrarSinais();
+
+// Atualiza sinais se mudar a hora
+setInterval(()=>{
+  const novaHora=horaAtualMaputo();
+  if(!localStorage.getItem('sinaisHora_'+novaHora)){
+    sinais=gerarSinais();
+    mostrarSinais();
+  }
+},10000);
+</script>
+
+</body>
+</html>
